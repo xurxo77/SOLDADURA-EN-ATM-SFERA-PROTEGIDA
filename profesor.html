@@ -30,10 +30,45 @@ body{--c:var(--violet)}
 a.tarj .cifra{color:var(--ink2);font-weight:700;margin-top:6px;font-size:.95rem}
 /* Classroom */
 .btn.cr{--c:var(--cr)}
+.etut{display:inline-block;background:var(--c);color:#fff;font-family:var(--f-body);font-weight:700;font-size:.72rem;letter-spacing:.04em;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:4px}
+@media (prefers-color-scheme:dark){.etut{color:#0E141B}}
+header .etq .etut{vertical-align:0;margin-right:0}
+.visor-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.visor-cab .migas{flex:1}
+.visor-acc{display:flex;gap:6px}
+.btn.aparte{min-width:2.8rem;font-size:1.1rem}
+iframe.visor{display:block;width:100%;border:1.5px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
+body.con-visor main{padding-bottom:6px}
+body.con-visor footer{display:none}
+@media (max-width:760px){.visor-cab{display:none}iframe.visor{margin-top:0}}
+.barra .solo-visor[hidden]{display:none}
+@media (max-width:560px){body.con-visor main{padding-left:6px;padding-right:6px}iframe.visor{border-radius:8px}}
+.btn.ico{padding:.25rem .45rem;min-width:2.8rem;gap:6px;border-color:var(--line)}
+.btn.ico:hover{border-color:var(--cr)}
+.btn.ico .ico-cr{width:26px;height:26px;flex:none}
+.btn.ico.contexto{border-color:var(--cr);color:var(--cr)}
+.varias{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:none;border:0;padding:.4rem .2rem;min-height:2.6rem;color:var(--ink2);font-size:.9rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.varias .ico-cr{width:18px;height:18px;opacity:.85}
+.varias:hover{color:var(--cr)}
+.todo-mod{display:flex;align-items:center;gap:12px;margin-top:22px;padding:12px 2px 0;border-top:1px dashed var(--line)}
+.todo-mod p{flex:1;font-size:.92rem}
+.todo-mod b{display:block;color:var(--cr)}
+.todo-mod span{color:var(--ink2)}
+.todo-mod .btn.ico{min-width:3.2rem;min-height:3.2rem}
+.todo-mod .btn.ico .ico-cr{width:32px;height:32px}
 .consejo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--cr-soft);border-left:5px solid var(--cr);border-radius:10px;padding:12px 14px;margin-top:14px}
 .consejo p{flex:1;min-width:14rem;font-size:.95rem}
 .consejo b{color:var(--cr)}
-.ut-card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px}
+.ut-card{background:linear-gradient(100deg,color-mix(in srgb,var(--c) 11%,var(--card)),var(--card) 55%);border:1.5px solid color-mix(in srgb,var(--c) 35%,var(--line));border-left:7px solid var(--c);border-radius:14px;padding:12px 12px 8px}
+.ut-card .ut img{width:84px;height:84px;border-radius:10px;box-shadow:0 0 0 2px var(--card)}
+.ut-card .ut h3{color:var(--c);font-size:1.45rem}
+.btn.ver{background:var(--c);border-color:var(--c);color:#fff;gap:8px;min-height:2.9rem;padding:.4rem 1.2rem;font-size:1.02rem}
+.btn.ver svg{width:22px;height:22px}
+@media (prefers-color-scheme:dark){.btn.ver{color:#0E141B}}
+.ut-card li .btn.ver{background:transparent;color:var(--c);min-height:2.4rem;padding:.2rem .7rem;font-size:.9rem}
+.ut-card li .btn.ver svg{width:18px;height:18px}
+.ut-card .acc .btn.ico{min-height:2.9rem;min-width:3.2rem}
+@media (max-width:560px){.ut-card .acc{flex-wrap:nowrap}.ut-card .acc .btn.ver{flex:1}.ut-card .ut img{width:72px;height:72px}}
 .ut-card .ut{border:0;padding:0;min-height:0;background:transparent}
 .ut-card details{margin-top:8px;border-top:1px dashed var(--line);padding-top:4px}
 .ut-card summary{cursor:pointer;color:var(--ink2);font-size:.9rem;min-height:2.4rem;display:flex;align-items:center}
@@ -66,6 +101,8 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
 <nav class="barra" aria-label="Navegación">
   <a class="atras" id="bAtras" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Atrás</a>
   <a id="bInicio" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
+  <a id="bCR" class="solo-visor" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="2.5" fill="#1E8E3E"/><rect x="4" y="5.5" width="16" height="11" rx="1" fill="#57BB6F"/><circle cx="12" cy="9.6" r="2" fill="#fff"/><path d="M8.3 15.2c.5-1.9 2-2.9 3.7-2.9s3.2 1 3.7 2.9z" fill="#fff"/><rect x="13.5" y="17.6" width="5" height="1.6" rx=".5" fill="#fff"/></svg>Classroom</a>
+  <a id="bAparte" class="solo-visor" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Aparte</a>
 </nav>
 <footer>Material elaborado por <b>Xurxo</b><span id="salirClave" hidden> · <a href="#" onclick="ACCESO_SALIR();return false">Cerrar el acceso en este navegador</a></span></footer>
 <script>if(window.ACCESO_HUELLA)document.getElementById("salirClave").hidden=false</script>
@@ -77,7 +114,10 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   var B=window.BANCO,A=window.AULA;
   var $=function(s){return document.querySelector(s)};
   // Barra de abajo (móvil): Atrás sube un nivel; Inicio va al principio de este espacio
-  function barra(atras,inicio){var a=document.getElementById("bAtras"),i=document.getElementById("bInicio");a.href=atras||"#";a.classList.toggle("off",!atras);i.href=inicio||"#";i.classList.toggle("off",!inicio);a.parentNode.hidden=!atras&&!inicio;document.body.classList.toggle("sin-barra",!atras&&!inicio)}
+  function barra(atras,inicio,extra){
+    var cr=document.getElementById("bCR"),ap=document.getElementById("bAparte");
+    cr.hidden=ap.hidden=!extra;if(extra){cr.href=extra.cr;ap.href=extra.aparte}
+    var a=document.getElementById("bAtras"),i=document.getElementById("bInicio");a.href=atras||"#";a.classList.toggle("off",!atras);i.href=inicio||"#";i.classList.toggle("off",!inicio);a.parentNode.hidden=!atras&&!inicio;document.body.classList.toggle("sin-barra",!atras&&!inicio)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   var POS={migmag:"50% 40%",corte:"30% 50%",trazado:"50% 20%",organizar:"62% 45%"};
 
@@ -93,7 +133,15 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   function abs(ruta){return new URL(ruta,location.href).href}
   // Botón «Compartir en Classroom»: abre Classroom con el enlace y el título ya puestos (no necesita claves)
   function classroom(ruta,tit){return "https://classroom.google.com/share?url="+encodeURIComponent(abs(ruta))+"&title="+encodeURIComponent(tit)}
-  function btnCR(ruta,tit,txt){return '<a class="btn cr'+(txt?' lleno':'')+'" href="'+classroom(ruta,tit)+'" target="_blank" rel="noopener" title="Compartir en Google Classroom">'+(txt||'Classroom')+'</a>'}
+  // Icono de Classroom (pizarra verde con una persona), dibujado aquí
+  var ICO_CR='<svg class="ico-cr" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="2.5" fill="#1E8E3E"/><rect x="4" y="5.5" width="16" height="11" rx="1" fill="#57BB6F"/><circle cx="12" cy="9.6" r="2" fill="#fff"/><path d="M8.3 15.2c.5-1.9 2-2.9 3.7-2.9s3.2 1 3.7 2.9z" fill="#fff"/><rect x="13.5" y="17.6" width="5" height="1.6" rx=".5" fill="#fff"/></svg>';
+  // Botón de compartir: solo el icono (con su explicación al pasar el dedo o el ratón); con txt, icono y texto
+  function btnCR(ruta,tit,txt){return '<a class="btn cr ico'+(txt?' contexto':'')+'" href="'+classroom(ruta,tit)+'" target="_blank" rel="noopener" title="Compartir en Classroom" aria-label="Compartir «'+esc(tit)+'» en Classroom">'+ICO_CR+(txt?'<span>'+txt+'</span>':'')+'</a>'}
+  var ICO_OJO='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  // «Ver»: la acción principal, grande y del color de la unidad
+  function btnVer(base,ut,pag){return '<a class="btn ver" href="#'+base+(base?'&':'')+'v='+ut+(pag?'&b='+pag:'')+'">'+ICO_OJO+'<span>Ver</span></a>'}
+  // Etiqueta «UT» delante del nombre de cada unidad (como «0091» delante del módulo)
+  function nomUT(t){return '<span class="etut">UT</span>'+esc(t.nombre)}
   function migas(arr){return '<nav class="migas" aria-label="Dónde estás">'+arr.map(function(x,i){return i<arr.length-1?'<a href="'+x[1]+'">'+esc(x[0])+'</a><span class="sep">›</span>':'<span>'+esc(x[0])+'</span>'}).join("")+'</nav>'}
   function titulo(t){$("header h1").textContent=t}
   // Línea pequeña encima del título: dice lo que el título no dice (ciclo, código del módulo)
@@ -141,42 +189,62 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
       h+='<a class="tarj modulo'+(l.length?'':' vacia')+'" style="--mc:'+m[2]+'" href="#c='+id+'&m='+m[0]+'"><span class="codm">'+m[0]+'</span><h3>'+esc(m[1])+'</h3><p>'+
         (l.length?l.length+(l.length===1?' unidad: ':' unidades: ')+esc(l.map(function(t){return t.nombre}).join(" · ")):'Todavía no hay unidades')+'</p></a>';
     });
-    var ruta="clase.html?c="+id;
-    h+='</div><div class="enlace"><span><b>Apuntes de toda la clase</b>:</span><code id="url">'+esc(abs(ruta))+'</code>'+
-      '<button type="button" class="btn" id="copiar">Copiar</button>'+btnCR(ruta,"Apuntes · "+cu.grupo,"Compartir en Classroom")+'</div>'+
-      '<p class="nota">Ponlo fijo en Classroom (por ejemplo, en el tablón): el alumnado tendrá a mano todos los apuntes de su curso.</p>';
+    h+='</div>';
     return h;
   }
 
   // 4. Módulo: sus unidades, cada una lista para llevar a Classroom
-  function tarjetaUT(t){
-    return '<div class="ut-card c-'+t.id+'"><div class="ut">'+img(t)+'<div class="tx"><h3>'+esc(t.nombre)+'</h3><p>'+t.bloques.length+' bloques</p></div>'+
-      '<div class="acc">'+btnCR(t.web,"UT · "+t.nombre,"Compartir en Classroom")+'<a class="btn gris" href="'+t.web+'" target="_blank" rel="noopener">Ver</a></div></div>'+
-      '<details><summary>Compartir un bloque suelto</summary><ol>'+t.bloques.map(function(b){
+  function tarjetaUT(t,base){
+    return '<div class="ut-card c-'+t.id+'"><div class="ut">'+'<div class="tx"><h3>'+nomUT(t)+'</h3><p>'+t.bloques.length+' bloques</p></div>'+
+      '<div class="acc">'+btnVer(base,t.id)+btnCR(t.web,"UT · "+t.nombre)+'</div></div>'+
+      '<details><summary>Bloques sueltos</summary><ol>'+t.bloques.map(function(b){
         var r=t.web+"#"+b.pag;
-        return '<li><span>'+b.n+'. '+esc(b.nombre)+'</span>'+btnCR(r,t.nombre+" · Bloque "+b.n+": "+b.nombre)+'<a class="btn gris" href="'+r+'" target="_blank" rel="noopener">Ver</a></li>';
+        return '<li><span>'+b.n+'. '+esc(b.nombre)+'</span>'+btnVer(base,t.id,b.pag)+btnCR(r,t.nombre+" · Bloque "+b.n+": "+b.nombre)+'</li>';
       }).join("")+'</ol></details></div>';
   }
   function modulo(id,c){
     var cu=CLASE[id],m=MOD[c],l=utsDe(c);titulo(m.nombre);curso(cu.n);
     var h=migas([["Inicio","#"],migaCiclo(cu.ci),[cu.nombre,"#c="+id],[m.nombre]]);
     etq('<span class="codm" style="--mc:'+m.color+'">'+c+'</span>'+esc(cu.nombre+" · "+cu.ciclo));
-    h+='<div class="consejo"><p><b>Montar en Classroom</b> crea en tu clase el tema «'+esc(c+" "+m.nombre)+'» con todas sus unidades, en borrador. Después publicas allí lo que toque.</p>'+
-      '<button type="button" class="btn cr lleno" id="montar">Montar en Classroom</button></div>';
-    h+=l.length?'<div class="lista" style="margin-top:14px">'+l.map(tarjetaUT).join("")+'</div>':'<p class="vacio">Este módulo todavía no tiene unidades.</p>';
-    var otras=B.temas.filter(function(t){return t.modulos.indexOf(c)<0});
-    if(otras.length)h+='<details class="otras"><summary>Unidades de otros módulos ('+otras.length+')</summary><p class="resumen">Por si una unidad te sirve también aquí (por ejemplo, seguridad).</p><div class="lista" style="margin-top:8px">'+otras.map(tarjetaUT).join("")+'</div></details>';
+    h+=l.length?'<div class="lista" style="margin-top:14px">'+l.map(function(t){return tarjetaUT(t,"c="+id+"&m="+c)}).join("")+'</div>':'<p class="vacio">Este módulo todavía no tiene unidades.</p>';
+    // Subir varias a la vez (API de Classroom): solo una línea discreta al final
+    if(l.length>1)h+='<button type="button" class="varias" id="montar">'+ICO_CR+'<span>Subir varias a Classroom</span></button>';
     return h;
   }
+
+  // 5. Visor: la unidad abierta dentro del espacio docente, con la ruta arriba y la barra de abajo
+  function visor(p){
+    var t=B.temas.filter(function(x){return x.id===p.v})[0],bl=t.bloques.filter(function(x){return x.pag===p.b})[0];
+    var cu=p.c&&CLASE[p.c],m=p.m&&MOD[p.m];
+    titulo(t.nombre);
+    var et='<span class="etut c-'+t.id+'">UT</span>';
+    if(m)et='<span class="codm" style="--mc:'+m.color+'">'+p.m+'</span>'+et;
+    if(cu){curso(cu.n);et+=esc(cu.nombre+" · "+cu.ciclo)}
+    etq(et);
+    var r=cu&&m?[["Inicio","#"],migaCiclo(cu.ci),[cu.nombre,"#c="+p.c],[m.nombre,"#c="+p.c+"&m="+p.m]]:[["Inicio","#"],["Catálogo","#catalogo"]];
+    var ruta=t.web+(bl?"#"+bl.pag:"");
+    VISOR={cr:classroom(ruta,bl?t.nombre+" · Bloque "+bl.n+": "+bl.nombre:"UT · "+t.nombre),aparte:ruta};
+    r.push([bl?"Bloque "+bl.n+": "+bl.nombre:"UT · "+t.nombre]);
+    return '<div class="visor-cab c-'+t.id+'">'+migas(r)+'<div class="visor-acc">'+btnCR(ruta,bl?t.nombre+" · Bloque "+bl.n+": "+bl.nombre:"UT · "+t.nombre)+
+      '<a class="btn gris aparte" href="'+ruta+'" target="_blank" rel="noopener" title="Abrir en una pestaña aparte">↗</a></div></div>'+
+      '<iframe class="visor" id="visor" src="'+ruta+'" title="'+esc(t.nombre)+'"></iframe>';
+  }
+  var VISOR=null;
+  function ajustaVisor(){
+    var v=document.getElementById("visor");if(!v)return;
+    var bar=document.querySelector(".barra"),hb=bar&&!bar.hidden&&getComputedStyle(bar).display!=="none"?bar.offsetHeight:0;
+    v.style.height=Math.max(320,window.innerHeight-v.getBoundingClientRect().top-hb-6)+"px";
+  }
+  window.addEventListener("resize",ajustaVisor);
 
   // Catálogo general
   function catalogo(){
     titulo("Catálogo de unidades");
     var h=migas([["Inicio","#"],["Catálogo de unidades"]])+'<div class="lista" style="margin-top:14px">';
     B.temas.forEach(function(t){
-      h+='<div class="ut-card c-'+t.id+'"><div class="ut">'+img(t)+'<div class="tx"><h3>'+esc(t.nombre)+'</h3><p>'+t.bloques.length+' bloques: '+esc(t.bloques.map(function(b){return b.nombre}).join(" · "))+'</p>'+
+      h+='<div class="ut-card c-'+t.id+'"><div class="ut">'+'<div class="tx"><h3>'+nomUT(t)+'</h3><p>'+t.bloques.length+' bloques: '+esc(t.bloques.map(function(b){return b.nombre}).join(" · "))+'</p>'+
         '<div class="mods-ut">'+t.modulos.map(function(c){var m=MOD[c];return '<span class="codm" style="--mc:'+(m?m.color:"#4A5F78")+'" title="'+esc(m?m.nombre:"")+'">'+c+' '+esc(m?m.nombre:"")+'</span>'}).join("")+'</div></div>'+
-        '<div class="acc">'+btnCR(t.web,"UT · "+t.nombre)+'<a class="btn gris" href="'+t.web+'" target="_blank" rel="noopener">Ver</a></div></div></div>';
+        '<div class="acc">'+btnVer("catalogo",t.id)+btnCR(t.web,"UT · "+t.nombre)+'</div></div></div>';
     });
     return h+'</div>';
   }
@@ -185,12 +253,17 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   function params(){var o={};location.hash.slice(1).split("&").forEach(function(p){var kv=p.split("=");if(kv[0])o[kv[0]]=decodeURIComponent(kv[1]||"")});return o}
   function pinta(){
     var p=params(),h;curso(0);etq();
-    if(p.catalogo!==undefined){h=catalogo();barra("#top","#top")}
+    var vt=p.v&&B.temas.some(function(x){return x.id===p.v});
+    if(vt){var base=p.c&&p.m?"#c="+p.c+"&m="+p.m:"#catalogo";h=visor(p);barra(base,"#top",VISOR)}
+    else if(p.catalogo!==undefined){h=catalogo();barra("#top","#top")}
     else if(p.ci&&CICLO[p.ci]&&CICLO[p.ci].cursos.length){h=ciclo(CICLO[p.ci]);barra("#top","#top")}
     else if(p.c&&CLASE[p.c]&&p.m&&MOD[p.m]){h=modulo(p.c,p.m);barra("#c="+p.c,"#top")}
     else if(p.c&&CLASE[p.c]){h=clase(p.c);barra("#ci="+CLASE[p.c].ci.id,"#top")}
     else{h=inicio();barra(null,null)}
+    // el pie (autor y cerrar el acceso) solo en la pantalla de entrada
+    document.querySelector("footer").hidden=!!(p.catalogo!==undefined||p.ci||p.c);
     $("#vista").innerHTML=h;
+    document.body.classList.toggle("con-visor",!!vt);ajustaVisor();
     var t1=$("header h1").textContent;document.title=t1==="Aula-taller de soldadura"?t1+" · Xurxo":t1+" · Aula-taller";
     window.scrollTo(0,0);
   }
