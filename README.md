@@ -26,6 +26,7 @@ Apuntes visuales y pruebas escritas para el CFGM de Soldadura y Calderería y la
 | `trazado.html` | Trazado de desarrollos: tolva de cuadrado a redondo por triangulación, con animación paso a paso (muestra, 1 bloque) |
 | `montaje.html` | Montaje de construcciones metálicas (4 bloques) |
 | `tuberia.html` | Tubería industrial (5 bloques) |
+| `organizar.html` | Organizar el trabajo de unión y montaje (CFGS Construcciones Metálicas, módulo 0249; 4 bloques) |
 | `img/` | Fotos pequeñas de las tarjetas de los temas |
 
 Cada tema es un HTML autónomo: lleva dentro las imágenes y los estilos. Se puede enlazar a un bloque concreto con `tema.html#PAGINA`, por ejemplo `tuberia.html#TUB_5_Taller`.

@@ -6,6 +6,7 @@
 // FOL (0096) y EIE (0097) no se incluyen: no los imparte el profesorado técnico.
 // Cada ciclo lleva su color (tarjeta de elegir ciclo).
 // Un ciclo sin cursos sale como «Próximamente».
+// CFGS Construcciones Metálicas (Orden 15-10-2009, BOJA 221): solo el curso y el módulo que imparte Xurxo (0249, 2.º).
 window.AULA = {
   ciclos: [
     {
@@ -40,7 +41,14 @@ window.AULA = {
       corto: "CFGS",
       color: "#5B3FB8",
       nombre: "Construcciones Metálicas",
-      cursos: []
+      cursos: [
+        {
+          id: "2CM", n: 2, nombre: "2.º curso", grupo: "2.º Construcciones Metálicas",
+          modulos: [
+            ["0249", "Procesos de unión y montaje", "#AD1457"]
+          ]
+        }
+      ]
     },
     {
       id: "fpb-fem",
