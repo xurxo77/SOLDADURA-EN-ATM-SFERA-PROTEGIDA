@@ -36,7 +36,7 @@ header .etq .etut{vertical-align:0;margin-right:0}
 .visor-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .visor-cab .migas{flex:1}
 .visor-acc{display:flex;gap:6px}
-.btn.aparte{min-width:2.8rem;font-size:1.1rem}
+.btn.aparte{min-width:2.8rem;font-size:1rem}
 iframe.visor{display:block;width:100%;border:1.5px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
 body.con-visor main{padding-bottom:6px}
 body.con-visor footer{display:none}
@@ -102,7 +102,7 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   <a class="atras" id="bAtras" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Atrás</a>
   <a id="bInicio" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
   <a id="bCR" class="solo-visor" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="2.5" fill="#1E8E3E"/><rect x="4" y="5.5" width="16" height="11" rx="1" fill="#57BB6F"/><circle cx="12" cy="9.6" r="2" fill="#fff"/><path d="M8.3 15.2c.5-1.9 2-2.9 3.7-2.9s3.2 1 3.7 2.9z" fill="#fff"/><rect x="13.5" y="17.6" width="5" height="1.6" rx=".5" fill="#fff"/></svg>Classroom</a>
-  <a id="bAparte" class="solo-visor" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Aparte</a>
+  <a id="bProyectar" class="solo-visor" href="#" target="_blank" rel="noopener" hidden title="Proyectar en la pizarra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="12" rx="1.5"/><path d="M12 15.5v3M8 21l4-2.5 4 2.5"/><path d="M10 7.5l4 2-4 2z" fill="currentColor"/></svg>Proyectar</a>
 </nav>
 <footer>Material elaborado por <b>Xurxo</b><span id="salirClave" hidden> · <a href="#" onclick="ACCESO_SALIR();return false">Cerrar el acceso en este navegador</a></span></footer>
 <script>if(window.ACCESO_HUELLA)document.getElementById("salirClave").hidden=false</script>
@@ -115,8 +115,8 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   var $=function(s){return document.querySelector(s)};
   // Barra de abajo (móvil): Atrás sube un nivel; Inicio va al principio de este espacio
   function barra(atras,inicio,extra){
-    var cr=document.getElementById("bCR"),ap=document.getElementById("bAparte");
-    cr.hidden=ap.hidden=!extra;if(extra){cr.href=extra.cr;ap.href=extra.aparte}
+    var cr=document.getElementById("bCR"),ap=document.getElementById("bProyectar");
+    cr.hidden=ap.hidden=!extra;if(extra){cr.href=extra.cr;ap.href=extra.proyectar}
     var a=document.getElementById("bAtras"),i=document.getElementById("bInicio");a.href=atras||"#";a.classList.toggle("off",!atras);i.href=inicio||"#";i.classList.toggle("off",!inicio);a.parentNode.hidden=!atras&&!inicio;document.body.classList.toggle("sin-barra",!atras&&!inicio)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   var POS={migmag:"50% 40%",corte:"30% 50%",trazado:"50% 20%",organizar:"62% 45%"};
@@ -222,11 +222,11 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
     if(cu){curso(cu.n);et+=esc(cu.nombre+" · "+cu.ciclo)}
     etq(et);
     var r=cu&&m?[["Inicio","#"],migaCiclo(cu.ci),[cu.nombre,"#c="+p.c],[m.nombre,"#c="+p.c+"&m="+p.m]]:[["Inicio","#"],["Catálogo","#catalogo"]];
-    var ruta=t.web+(bl?"#"+bl.pag:"");
-    VISOR={cr:classroom(ruta,bl?t.nombre+" · Bloque "+bl.n+": "+bl.nombre:"UT · "+t.nombre),aparte:ruta};
+    var ruta=t.web+(bl?"#"+bl.pag:""), proy=t.web+"#"+(bl?bl.pag:"")+"&proyectar";
+    VISOR={cr:classroom(ruta,bl?t.nombre+" · Bloque "+bl.n+": "+bl.nombre:"UT · "+t.nombre),proyectar:proy};
     r.push([bl?"Bloque "+bl.n+": "+bl.nombre:"UT · "+t.nombre]);
     return '<div class="visor-cab c-'+t.id+'">'+migas(r)+'<div class="visor-acc">'+btnCR(ruta,bl?t.nombre+" · Bloque "+bl.n+": "+bl.nombre:"UT · "+t.nombre)+
-      '<a class="btn gris aparte" href="'+ruta+'" target="_blank" rel="noopener" title="Abrir en una pestaña aparte">↗</a></div></div>'+
+      '<a class="btn gris aparte" href="'+proy+'" target="_blank" rel="noopener" title="Proyectar en la pizarra (se abre en otra pestaña)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.2rem;height:1.2rem;vertical-align:-.2rem"><rect x="2.5" y="3.5" width="19" height="12" rx="1.5"/><path d="M12 15.5v3M8 21l4-2.5 4 2.5"/><path d="M10 7.5l4 2-4 2z" fill="currentColor"/></svg> Proyectar</a></div></div>'+
       '<iframe class="visor" id="visor" src="'+ruta+'" title="'+esc(t.nombre)+'"></iframe>';
   }
   var VISOR=null;
