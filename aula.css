@@ -54,8 +54,8 @@ a.tarj.grande h3{font-size:2rem;color:var(--c)}
 .btn.gris{--c:var(--steel)}
 
 /* Cada unidad de trabajo con su color propio, para distinguirlas de un vistazo */
-.c-electrodo{--c:#9A6A00}.c-migmag{--c:#2450E6}.c-tig{--c:#0B857B}.c-corte{--c:#C74A08}.c-trazado{--c:#7B1FA2}.c-montaje{--c:#4A5F78}.c-tuberia{--c:#00838F}.c-organizar{--c:#AD1457}.c-seguridad{--c:#2E7D32}.c-materiales{--c:#6D4C41}
-@media (prefers-color-scheme:dark){.c-electrodo{--c:#F2C14E}.c-migmag{--c:#8FA8FF}.c-tig{--c:#4FD1C5}.c-corte{--c:#FF9159}.c-trazado{--c:#CE93D8}.c-montaje{--c:#9DB2C8}.c-tuberia{--c:#4DD0E1}.c-organizar{--c:#F48FB1}.c-seguridad{--c:#81C784}.c-materiales{--c:#BCAAA4}}
+.c-electrodo{--c:#9A6A00}.c-migmag{--c:#2450E6}.c-tig{--c:#0B857B}.c-corte{--c:#C74A08}.c-trazado{--c:#7B1FA2}.c-montaje{--c:#4A5F78}.c-tuberia{--c:#00838F}.c-organizar{--c:#AD1457}.c-seguridad{--c:#2E7D32}.c-materiales{--c:#6D4C41}.c-mano{--c:#827717}
+@media (prefers-color-scheme:dark){.c-electrodo{--c:#F2C14E}.c-migmag{--c:#8FA8FF}.c-tig{--c:#4FD1C5}.c-corte{--c:#FF9159}.c-trazado{--c:#CE93D8}.c-montaje{--c:#9DB2C8}.c-tuberia{--c:#4DD0E1}.c-organizar{--c:#F48FB1}.c-seguridad{--c:#81C784}.c-materiales{--c:#BCAAA4}.c-mano{--c:#DCE775}}
 
 .nota{margin-top:22px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--ink2);font-size:.95rem}
 .vacio{color:var(--ink2);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px}
