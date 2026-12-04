@@ -85,6 +85,17 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
 .enlace .btn{--c:var(--arc)}
 .enlace .btn.cr{--c:var(--cr)}
 .ciclos{display:grid;gap:10px;margin-top:18px}
+/* Pantalla del curso: unidades de cada módulo en un desplegable pegado a su tarjeta */
+.mod-blq{display:flex;flex-direction:column;min-width:0}
+.mod-blq.con-uts>a.tarj{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.mod-uts{background:var(--card);border:1px solid var(--line);border-top:1px dashed var(--line);border-left:8px solid var(--mc);border-radius:0 0 12px 12px;padding:0 12px}
+.mod-uts>summary{cursor:pointer;list-style:none;min-height:2.75rem;display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:var(--mc)}
+.mod-uts>summary::-webkit-details-marker{display:none}
+.mod-uts>summary::before{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.mod-uts[open]>summary::before{transform:rotate(90deg)}
+.mod-uts>.lista{margin:2px 0 12px}
+.rejilla>.mod-blq:has(.mod-uts[open]){grid-column:1/-1}
+@media (prefers-color-scheme:dark){.mod-uts>summary{filter:brightness(1.5)}}
 </style>
 <script src="banco.js"></script>
 <script src="aula-datos.js"></script>
@@ -193,8 +204,10 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
     var h=migas([["Inicio","#"],migaCiclo(cu.ci),[cu.nombre]])+'<div class="rejilla" style="margin-top:14px">';
     cu.modulos.forEach(function(m){
       var l=utsDe(m[0]);
-      h+='<a class="tarj modulo'+(l.length?'':' vacia')+'" style="--mc:'+m[2]+'" href="#c='+id+'&m='+m[0]+'"><span class="codm">'+m[0]+'</span><h3>'+esc(m[1])+'</h3><p>'+
-        (l.length?l.length+(l.length===1?' unidad: ':' unidades: ')+esc(l.map(function(t){return t.nombre}).join(" · ")):'Todavía no hay unidades')+'</p></a>';
+      // Cada módulo: su tarjeta (lleva a la pantalla del módulo) y, debajo, sus unidades en un desplegable
+      h+='<div class="mod-blq'+(l.length?' con-uts':'')+'" style="--mc:'+m[2]+'"><a class="tarj modulo'+(l.length?'':' vacia')+'" href="#c='+id+'&m='+m[0]+'"><span class="codm">'+m[0]+'</span><h3>'+esc(m[1])+'</h3>'+(l.length?'':'<p>Todavía no hay unidades</p>')+'</a>'+
+        (l.length?'<details class="mod-uts" data-mod="'+m[0]+'"><summary>'+l.length+(l.length===1?' unidad':' unidades')+'</summary><div class="lista">'+
+          l.map(function(t){return tarjetaUT(t,"c="+id+"&m="+m[0])}).join("")+'</div></details>':'')+'</div>';
     });
     h+='</div>';
     return h;
@@ -271,6 +284,12 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
     document.querySelector("footer").hidden=!!(p.catalogo!==undefined||p.ci||p.c);
     $("#vista").innerHTML=h;
     document.body.classList.toggle("con-visor",!!vt);ajustaVisor();
+    // Pantalla del curso: vuelven a abrirse los módulos que se dejaron desplegados (mientras dure la sesión)
+    if(p.c&&!p.m&&!vt){var ab=[];try{ab=JSON.parse(sessionStorage.getItem("uts_abiertas|"+p.c)||"[]")}catch(e){}
+      Array.prototype.forEach.call(document.querySelectorAll(".mod-uts"),function(d){
+        if(ab.indexOf(d.getAttribute("data-mod"))>=0)d.open=true;
+        d.addEventListener("toggle",function(){var a=Array.prototype.filter.call(document.querySelectorAll(".mod-uts[open]"),function(){return 1}).map(function(x){return x.getAttribute("data-mod")});try{sessionStorage.setItem("uts_abiertas|"+p.c,JSON.stringify(a))}catch(e){}});
+      });}
     var t1=$("header h1").textContent;document.title=t1==="Aula-taller de soldadura"?t1+" · Xurxo":t1+" · Aula-taller";
     window.scrollTo(0,0);
   }
