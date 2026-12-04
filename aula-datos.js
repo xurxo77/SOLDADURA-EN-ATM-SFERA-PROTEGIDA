@@ -58,5 +58,10 @@ window.AULA = {
       nombre: "Fabricación de Elementos Metálicos",
       cursos: []
     }
-  ]
+  ],
+  // Orden de las UT dentro de cada módulo (el del índice de UT). Las que no salen aquí van detrás.
+  ordenUT: {
+    "0092": ["planificar", "seguridad", "materiales", "mano", "roscas", "amolar", "taladro", "mantenimiento"],
+    "0093": ["orgsoldeo", "segsoldeo", "metal", "electrodo", "oxigas", "fuerte", "mtosoldeo"]
+  }
 };

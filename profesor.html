@@ -130,7 +130,7 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   })});
   Object.keys(B.modulos).forEach(function(c){if(!MOD[c])MOD[c]={cod:c,nombre:B.modulos[c].nombre,color:"#4A5F78"}});
 
-  function utsDe(c){return B.temas.filter(function(t){return t.modulos.indexOf(c)>=0})}
+  function utsDe(c){var o=(window.AULA&&AULA.ordenUT&&AULA.ordenUT[c])||[],n=function(t){var i=o.indexOf(t.id);return i<0?999:i};return B.temas.filter(function(t){return t.modulos.indexOf(c)>=0}).map(function(t,i){return [t,i]}).sort(function(x,y){return n(x[0])-n(y[0])||x[1]-y[1]}).map(function(x){return x[0]})}
   function img(t){return '<img src="img/'+t.id+'.jpg" alt="" loading="lazy"'+(POS[t.id]?' style="object-position:'+POS[t.id]+'"':'')+'>'}
   function abs(ruta){return new URL(ruta,location.href).href}
   // Botón «Compartir en Classroom»: abre Classroom con el enlace y el título ya puestos (no necesita claves)
@@ -141,7 +141,7 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   function btnCR(ruta,tit,txt){return '<a class="btn cr ico'+(txt?' contexto':'')+'" href="'+classroom(ruta,tit)+'" target="_blank" rel="noopener" title="Compartir en Classroom" aria-label="Compartir «'+esc(tit)+'» en Classroom">'+ICO_CR+(txt?'<span>'+txt+'</span>':'')+'</a>'}
   // «Proyectar»: la unidad entera (o un bloque) como presentación para la pizarra, en otra pestaña.
   // Solo en las UT que ya tienen el modo Proyectar (de momento, Corte).
-  var PROYECTA={corte:1,seguridad:1,materiales:1,mano:1,roscas:1,amolar:1,taladro:1,mantenimiento:1,planificar:1};
+  var PROYECTA={corte:1,seguridad:1,materiales:1,mano:1,roscas:1,amolar:1,taladro:1,mantenimiento:1,planificar:1,orgsoldeo:1,segsoldeo:1,metal:1,oxigas:1,fuerte:1,mtosoldeo:1};
   var ICO_PZ='<svg class="ico-pz" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="12" rx="1.5"/><path d="M12 15.5v3M8 21l4-2.5 4 2.5"/><path d="M10 7.5l4 2-4 2z" fill="currentColor"/></svg>';
   function btnPZ(t,pag,tit){if(!PROYECTA[t.id])return "";return '<a class="btn pz ico" href="'+t.web+'#'+(pag||"")+'&proyectar" target="_blank" rel="noopener" title="Proyectar en la pizarra" aria-label="Proyectar «'+esc(tit)+'» en la pizarra">'+ICO_PZ+'</a>'}
   var ICO_OJO='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
