@@ -52,6 +52,11 @@ body.con-visor footer{display:none}
 .varias{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:none;border:0;padding:.4rem .2rem;min-height:2.6rem;color:var(--ink2);font-size:.9rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .varias .ico-cr{width:18px;height:18px;opacity:.85}
 .varias:hover{color:var(--cr)}
+/* Versión nueva de una UT, en prueba junto a la de siempre (14-12-2026) */
+.prueba{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1rem;margin:.3rem 0;padding:.3rem .8rem;border:1px dashed var(--ink2);border-radius:10px;font-size:.9rem;color:var(--ink2)}
+.prueba b{color:var(--ink)}
+.prueba a{min-height:2.75rem;display:inline-flex;align-items:center;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.prueba a:hover{color:var(--ink)}
 .todo-mod{display:flex;align-items:center;gap:12px;margin-top:22px;padding:12px 2px 0;border-top:1px dashed var(--line)}
 .todo-mod p{flex:1;font-size:.92rem}
 .todo-mod b{display:block;color:var(--cr)}
@@ -153,6 +158,9 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   // «Proyectar»: la unidad entera (o un bloque) como presentación para la pizarra, en otra pestaña.
   // Solo en las UT que ya tienen el modo Proyectar (de momento, Corte).
   var PROYECTA={corte:1,seguridad:1,materiales:1,mano:1,roscas:1,amolar:1,taladro:1,mantenimiento:1,planificar:1,orgsoldeo:1,segsoldeo:1,metal:1,oxigas:1,fuerte:1,mtosoldeo:1,orgmontaje:1,segmontaje:1};
+  // UT con una versión nueva en prueba: se abre aparte, sin tocar la de siempre
+  var PRUEBA={taladro:"taladro_nuevo.html"};
+  function prueba(t){var w=PRUEBA[t.id];if(!w)return "";return '<div class="prueba"><span><b>Versión nueva</b>, en prueba</span><a href="'+w+'" target="_blank" rel="noopener">Ver ↗</a>'+(PROYECTA[t.id]?'<a href="'+w+'#&proyectar" target="_blank" rel="noopener">Proyectar ↗</a>':"")+'</div>'}
   var ICO_PZ='<svg class="ico-pz" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="12" rx="1.5"/><path d="M12 15.5v3M8 21l4-2.5 4 2.5"/><path d="M10 7.5l4 2-4 2z" fill="currentColor"/></svg>';
   function btnPZ(t,pag,tit){if(!PROYECTA[t.id])return "";return '<a class="btn pz ico" href="'+t.web+'#'+(pag||"")+'&proyectar" target="_blank" rel="noopener" title="Proyectar en la pizarra" aria-label="Proyectar «'+esc(tit)+'» en la pizarra">'+ICO_PZ+'</a>'}
   var ICO_OJO='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -216,7 +224,7 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
   // 4. Módulo: sus unidades, cada una lista para llevar a Classroom
   function tarjetaUT(t,base){
     return '<div class="ut-card c-'+t.id+'"><div class="ut">'+'<div class="tx"><h3>'+nomUT(t)+'</h3><p>'+t.bloques.length+' bloques</p></div>'+
-      '<div class="acc">'+btnVer(base,t.id)+btnCR(t.web,"UT · "+t.nombre)+btnPZ(t,"","UT · "+t.nombre)+'</div></div>'+
+      '<div class="acc">'+btnVer(base,t.id)+btnCR(t.web,"UT · "+t.nombre)+btnPZ(t,"","UT · "+t.nombre)+'</div></div>'+prueba(t)+
       '<details><summary>Bloques sueltos</summary><ol>'+t.bloques.map(function(b){
         var r=t.web+"#"+b.pag;
         return '<li><span>'+b.n+'. '+esc(b.nombre)+'</span>'+btnVer(base,t.id,b.pag)+btnCR(r,t.nombre+" · Bloque "+b.n+": "+b.nombre)+btnPZ(t,b.pag,t.nombre+" · Bloque "+b.n)+'</li>';
@@ -264,7 +272,7 @@ details.otras>summary{cursor:pointer;font-weight:700;color:var(--violet);min-hei
     B.temas.forEach(function(t){
       h+='<div class="ut-card c-'+t.id+'"><div class="ut">'+'<div class="tx"><h3>'+nomUT(t)+'</h3><p>'+t.bloques.length+' bloques: '+esc(t.bloques.map(function(b){return b.nombre}).join(" · "))+'</p>'+
         '<div class="mods-ut">'+t.modulos.map(function(c){var m=MOD[c];return '<span class="codm" style="--mc:'+(m?m.color:"#4A5F78")+'" title="'+esc(m?m.nombre:"")+'">'+c+' '+esc(m?m.nombre:"")+'</span>'}).join("")+'</div></div>'+
-        '<div class="acc">'+btnVer("catalogo",t.id)+btnCR(t.web,"UT · "+t.nombre)+btnPZ(t,"","UT · "+t.nombre)+'</div></div></div>';
+        '<div class="acc">'+btnVer("catalogo",t.id)+btnCR(t.web,"UT · "+t.nombre)+btnPZ(t,"","UT · "+t.nombre)+'</div></div>'+prueba(t)+'</div>';
     });
     return h+'</div>';
   }
